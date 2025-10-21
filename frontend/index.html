@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dark Web Intelligence — Animated Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/static/style.css">
+  <!-- three.js for 3D animated background (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="hero">
+    <h1>Dark Web Intelligence</h1>
+    <p class="subtitle">Live dashboard — visualising system health & background activity</p>
+  </header>
+
+  <main class="container">
+    <section class="card" id="health-card">
+      <h2>System Health</h2>
+      <pre id="health-json">Loading…</pre>
+    </section>
+
+    <section class="card" id="activity-card">
+      <h2>Background Activity</h2>
+      <ul id="activity-list">
+        <li>Workers: <span id="workers">—</span></li>
+        <li>Last crawl: <span id="last-crawl">—</span></li>
+        <li>Queued tasks: <span id="queued">—</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">Open <a href="/docs">API Docs</a> • Flower: <a href="http://localhost:5555" target="_blank">http://localhost:5555</a></footer>
+  
+  <div id="debug" style="position:fixed;right:12px;bottom:12px;z-index:4;max-width:420px;backdrop-filter:blur(6px);padding:8px;border-radius:8px;background:rgba(0,0,0,0.45);color:#ffdbe6;font-size:12px;display:none"></div>
+
+  <script src="/dashboard/static/app.js"></script>
+  <script>
+    // show any uncaught errors in the page for quick debugging
+    window.addEventListener('error', function(ev){
+      const d = document.getElementById('debug');
+      d.style.display = 'block';
+      d.textContent = 'JS ERROR: ' + (ev && ev.message ? ev.message : JSON.stringify(ev));
+    });
+    window.addEventListener('unhandledrejection', function(ev){
+      const d = document.getElementById('debug');
+      d.style.display = 'block';
+      d.textContent = 'UnhandledRejection: ' + (ev && ev.reason ? ev.reason : JSON.stringify(ev));
+    });
+    // basic ready marker
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const d = document.getElementById('debug');
+      d.style.display = 'block';
+      d.textContent = 'DOM loaded — waiting for app init...';
+      setTimeout(()=>{ if (d.textContent.startsWith('DOM loaded')) d.style.display='none'; }, 2000);
+    });
+  </script>
+</body>
+</html>

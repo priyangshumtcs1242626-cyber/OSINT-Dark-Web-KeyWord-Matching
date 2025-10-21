@@ -1,0 +1,3 @@
+-- Just tag extension address_standardizer version as "ANY"
+-- Installed by address_standardizer 3.6.0
+-- Built on 2025-10-12 02:46:18

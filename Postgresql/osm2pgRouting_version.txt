@@ -1,0 +1,6 @@
+osm2pgRouting http://pgrouting.org : main. 
+PostgreSQL http://www.postgresql.org : 18 64 
+BOOST http://www.boost.org : 1.86.0
+EXPAT http://expat.sourceforge.net/ : 2.5.0
+LIBPQXX https://github.com/jtv/libpqxx/releases : 7.10.3
+Built: 20251008

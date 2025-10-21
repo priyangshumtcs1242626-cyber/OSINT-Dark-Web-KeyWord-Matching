@@ -1,0 +1,3 @@
+-- Just tag extension address_standardizer_data_us version as "ANY"
+-- Installed by address_standardizer_data_us 3.6.0
+-- Built on 2025-10-12 02:47:01

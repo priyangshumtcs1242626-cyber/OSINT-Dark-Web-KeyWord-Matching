@@ -1,0 +1,5 @@
+1..\venv\Scripts\Activate.ps1
+>> python -m uvicorn backend.main:app --host 0.0.0.0 --port 8001 --reload
+2.crawler worker: Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'd:\Dark Web BackUp' ; & venv\Scripts\celery.exe -A backend.crawler.tasks worker --pool=solo --concurrency=5 --queues=crawler --loglevel=info"
+3.NLP worker:  Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'd:\Dark Web BackUp' ; & venv\Scripts\celery.exe -A backend.crawler.tasks worker --pool=solo --concurrency=3 --queues=nlp --loglevel=info"
+4.beat scheduler: Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'd:\Dark Web' ; & venv\Scripts\celery.exe -A backend.crawler.tasks beat --loglevel=info"

@@ -1,0 +1,3 @@
+-- Just tag extension postgis version as "ANY"
+-- Installed by postgis 3.6.0
+-- Built on 2025-10-12 02:45:00

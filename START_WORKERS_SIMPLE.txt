@@ -1,0 +1,31 @@
+# SIMPLE WORKER START COMMANDS
+# Copy and paste these commands directly
+
+## TERMINAL 1 - Crawler Worker
+# Open PowerShell as Administrator and run:
+
+cd "D:\Dark Web"
+.\venv\Scripts\Activate.ps1
+celery -A backend.crawler.tasks worker --loglevel=info --pool=solo --concurrency=5 -Q crawler -n crawler@%COMPUTERNAME% -E
+
+
+## TERMINAL 2 - NLP Worker  
+# Open another PowerShell as Administrator and run:
+
+cd "D:\Dark Web"
+.\venv\Scripts\Activate.ps1
+celery -A backend.nlp.tasks worker --loglevel=info --pool=solo --concurrency=3 -Q nlp_queue -n nlp@%COMPUTERNAME% -E
+
+
+## What to Look For:
+
+# Crawler Worker:
+# - "crawler@LUCIFER ready."
+# - "task events: ON"
+
+# NLP Worker:
+# - "nlp@LUCIFER ready."  
+# - "[INFO] Loading NLP model from models/cyberbert"
+# - "[INFO] Loaded PyTorch model on cpu"  <- THIS MEANS IT WORKED!
+
+## If you see "fallback rules" in NLP worker, the model didn't load.
